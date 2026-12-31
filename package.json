@@ -5,24 +5,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "typecheck": "tsc"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
-    "@gsap/react": "^2.1.2",
-    "@react-three/drei": "^10.7.7",
-    "@react-three/fiber": "^9.5.0",
-    "@react-three/postprocessing": "^3.0.4",
-    "@tailwindcss/vite": "^4.1.18",
-    "gsap": "^3.14.2",
-    "n8ao": "^1.10.1",
+    "@fontsource-variable/funnel-display": "^6.0.1",
+    "@fontsource-variable/funnel-sans": "^6.0.1",
     "react": "^19.2.0",
-    "react-countup": "^6.5.3",
     "react-dom": "^19.2.0",
-    "react-responsive": "^10.0.1",
-    "tailwindcss": "^4.1.18",
     "three": "^0.182.0"
   },
   "devDependencies": {
@@ -30,6 +23,7 @@
     "@types/node": "^24.10.1",
     "@types/react": "^19.2.5",
     "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.182.0",
     "@vitejs/plugin-react": "^5.1.1",
     "eslint": "^9.39.1",
     "eslint-plugin-react-hooks": "^7.0.1",
