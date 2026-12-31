@@ -144,17 +144,17 @@ const everyone: Person[] = [
     name: 'Pratiksha',
     relation: 'Worked with me for about 3.5 years',
     linkedin: '',
-    photo: '',
+    photo: '/people/pratiksha.jpg',
     quote: [
       'I had the opportunity to work with Subhakanta for about 3.5 years. Although he joined as a junior member, he consistently showed strong curiosity, eagerness to learn, and quickly built solid knowledge in his work. He is highly accountable and takes full ownership of his responsibilities, often becoming the go-to person in the team for support and guidance.',
       'Subhakanta also demonstrates good leadership qualities by proactively helping teammates and ensuring smooth collaboration. His clear communication and positive attitude make him a dependable and valuable team member.',
     ],
   },
   {
-    name: 'Ayushi',
+    name: 'Ayushi Rana',
     relation: '',
     linkedin: '',
-    photo: '',
+    photo: '/people/ayushi.jpg',
     quote: [
       'Working with you is one of my positive experience. You bring great clarity to discussions and handle responsibilities with maturity and ownership. I really appreciate how dependable you are — whenever a task is assigned to you, there’s full confidence that it will be completed properly and on time.',
       'Professionally, one of your strongest qualities is your problem-solving approach. You stay calm under pressure, think logically, and focus on solutions instead of issues. You’re also a supportive teammate who is always willing to help and share knowledge, which makes collaboration easy and comfortable.',
@@ -166,14 +166,14 @@ const everyone: Person[] = [
     name: 'Baba',
     relation: 'AEM developer on the same project',
     linkedin: '',
-    photo: '',
+    photo: '/people/avatar-headphones.svg',
     quote: [
       'Subha played a big part in helping me understand the project early on. Before telling you the answer, he would ask questions and make you think through it yourself. It trained me to pause and analyze a problem properly before reaching out to someone.',
       'The first time a production deployment I was handling failed, late in the evening, Subha stepped right in and stayed with it until we resolved the issue.',
       'To me, Subha is like an institution on this project. The team benefits not just from how reliably he delivers, but from how much sharper he makes the people working around him.',
     ],
   },
-  { name: 'Sravani', relation: 'Former team lead', linkedin: '', photo: '', quote: [] },
+  { name: 'Sravani', relation: 'Former team lead', linkedin: '', photo: '/people/avatar-glasses.svg', quote: [] },
 ]
 
 export const people = everyone.filter(({ quote }) => quote.length > 0 || import.meta.env.DEV)

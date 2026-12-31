@@ -7,7 +7,7 @@ import { useActiveItem } from './useActiveItem'
 function Missing({ person }: { person: Person }) {
   const gaps = [
     !person.quote.length && 'quote (hidden on the live site until added)',
-    !person.photo && 'photo',
+    (!person.photo || person.photo.includes('/avatar-')) && 'photo',
     !person.linkedin && 'LinkedIn link',
   ].filter(Boolean)
   if (!import.meta.env.DEV || !gaps.length) return null
