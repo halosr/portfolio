@@ -688,11 +688,6 @@
       font: 600 1rem var(--display);
     }
 
-    .todo {
-      padding: 10px 14px;
-      border: 2px dashed var(--ink);
-    }
-
     /* Set by People.tsx: the panel stays put while its cards cross the screen. */
     &.pinned {
       padding: 0;

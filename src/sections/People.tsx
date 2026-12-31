@@ -6,21 +6,6 @@ import { cardOpacity, flow, smooth, START } from '../scene/flow'
 const draftFor = ({ name, quote }: Person): string | undefined =>
   import.meta.env.DEV && !quote.length ? import.meta.env[`VITE_DRAFT_${name.toUpperCase()}`] : undefined
 
-/** Shown on the dev server only, so gaps are easy to spot and never reach visitors. */
-function Missing({ person }: { person: Person }) {
-  const gaps = [
-    !person.quote.length && 'approved quote (hidden on the live site until added)',
-    (!person.photo || person.photo.includes('/avatar-')) && 'photo',
-    !person.linkedin && 'LinkedIn link',
-  ].filter(Boolean)
-  if (!import.meta.env.DEV || !gaps.length) return null
-  return (
-    <p className="todo">
-      {draftFor(person) && 'This is a draft, not their words yet. '}Still to add: {gaps.join(', ')}
-    </p>
-  )
-}
-
 /** Screens of scrolling per card, and the share of it spent moving. The rest is for reading. */
 const SCREENS = 1.4
 const MOVING = 0.6
@@ -135,7 +120,6 @@ export function People() {
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                   {draftFor(person) && <p>{draftFor(person)}</p>}
-                  <Missing person={person} />
                 </blockquote>
                 {person.linkedin && (
                   <a className="linkedin" href={person.linkedin} aria-label={`${person.name} on LinkedIn`}>
