@@ -1,61 +1,62 @@
-import AnimatedCounter from "@/components/AnimatedCounter";
-import Button from "@/components/Button";
-import HeroExperience from "@/components/HeroModels/HeroExperience";
-import { words } from "@/constants";
+import { useEffect, useState } from 'react'
+import { profile } from '../content'
+import { setBus, type LayoutName } from '../scene/bus'
 
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
+const LAYOUTS: { name: LayoutName; label: string }[] = [
+  { name: 'dashboard', label: 'Show me a dashboard' },
+  { name: 'storefront', label: 'Make it a storefront' },
+  { name: 'chat', label: 'Turn it into a chat' },
+  { name: 'profile', label: 'Build a profile' },
+]
 
-function Hero() {
-    useGSAP(() => {
-        gsap.fromTo('.hero-text h1', {y: 50, opacity: 0}, {y: 0, opacity: 1, stagger: 0.2, duration: 1, ease: 'power2.inOut'})
-    })
-    return (
-        <section id="hero" className="relative overflow-hidden">
-            <div className="absolute top-0 left-0 z-10">
-                <img src="./images/bg.png" alt="background" />
-            </div>
-            <div className="hero-layout">
-                {/* LEFT: HERO CONTENT */}
-                <header className="flex flex-col justify-center md:w-full w-screen md:px-20 px-5">
-                    <div className="flex flex-col gap-7">
-                        <div className="hero-text">
-                            <h1>
-                                Shaping{" "}
-                                <span className="slide">
-                                    <span className="wrapper">
-                                        {words.map((w) => (
-                                            <span key={w.text} className="flex items-center md:gap-3 gap-1 pb-2">
-                                                <img
-                                                    src={w.imgPath}
-                                                    alt={w.text}
-                                                    className="xl:size-12 md:size-10 size-7 md:p-2 p-1 rounded-full bg-white-50"
-                                                />
-                                                <span>{w.text}</span>
-                                            </span>
-                                        ))}
-                                    </span>
-                                </span>
-                            </h1>
-                            <h1>into Real Projects</h1>
-                            <h1>that Deliver Results</h1>
-                        </div>
-                        <p className="text-white-50 md:text-xl relative z-10 pointer-events-none">
-                            Hi, I'm Subha, a developer based in India with a passion for code.
-                        </p>
-                        <Button className="md:w-80 md:h-16 w-60 h-12" id="button" text="See My Work" />
-                    </div>
-                </header>
-                {/* RIGHT: ED MODEL */}
-                <figure>
-                    <div className="hero-3d-layout">
-                        <HeroExperience/>
-                    </div>
-                </figure>
-            </div>
-            <AnimatedCounter/>
-        </section>
-    );
+export function Hero() {
+  const [layout, setLayout] = useState<LayoutName>('dashboard')
+  const [touched, setTouched] = useState(false)
+
+  useEffect(() => setBus({ layout }), [layout])
+
+  // Play through the layouts once, then rest. Any choice stops it.
+  useEffect(() => {
+    if (touched || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timers = [...LAYOUTS.slice(1), LAYOUTS[0]].map(({ name }, i) =>
+      setTimeout(() => setLayout(name), 4200 * (i + 1)),
+    )
+    return () => timers.forEach(clearTimeout)
+  }, [touched])
+
+  return (
+    <section id="top" className="field hero">
+      <div className="hero-copy">
+        <h1>{profile.name}</h1>
+        <p className="lead">
+          I’m a frontend engineer in {profile.location}. I build fast, accessible interfaces in React and
+          TypeScript, lead a team of five, and prototype UI that assembles itself from a conversation.
+        </p>
+        <p className="actions">
+          <a className="button" href="#work">
+            See my work
+          </a>
+          <a className="button quiet" href="#contact">
+            Get in touch
+          </a>
+        </p>
+      </div>
+      <div className="stage" data-stage="wall" />
+      <div className="prompts" role="group" aria-label="Rearrange the 3D interface">
+        {LAYOUTS.map(({ name, label }) => (
+          <button
+            key={name}
+            type="button"
+            aria-pressed={layout === name}
+            onClick={() => {
+              setTouched(true)
+              setLayout(name)
+            }}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    </section>
+  )
 }
-
-export default Hero;
