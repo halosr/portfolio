@@ -1,10 +1,6 @@
 import { useEffect, useRef, type FocusEvent } from 'react'
-import { people, type Person } from '../content'
+import { people } from '../content'
 import { cardOpacity, flow, smooth, START } from '../scene/flow'
-
-/** Wording a person has not approved yet, from .env.development.local. Never part of a build. */
-const draftFor = ({ name, quote }: Person): string | undefined =>
-  import.meta.env.DEV && !quote.length ? import.meta.env[`VITE_DRAFT_${name.toUpperCase()}`] : undefined
 
 /** Screens of scrolling per card, and the share of it spent moving. The rest is for reading. */
 const SCREENS = 1.4
@@ -119,7 +115,6 @@ export function People() {
                   {person.quote.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
-                  {draftFor(person) && <p>{draftFor(person)}</p>}
                 </blockquote>
                 {person.linkedin && (
                   <a className="linkedin" href={person.linkedin} aria-label={`${person.name} on LinkedIn`}>
