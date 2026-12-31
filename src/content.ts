@@ -166,7 +166,7 @@ const everyone: Person[] = [
     name: 'Mohammad Baba',
     relation: 'AEM developer on the same project',
     linkedin: 'https://www.linkedin.com/in/mohammad-baba-79b9bb430/',
-    photo: '/people/avatar-headphones.svg',
+    photo: '/people/baba.jpg',
     quote: [
       'Subha played a big part in helping me understand the project early on. Before telling you the answer, he would ask questions and make you think through it yourself. It trained me to pause and analyze a problem properly before reaching out to someone.',
       'The first time a production deployment I was handling failed, late in the evening, Subha stepped right in and stayed with it until we resolved the issue.',
