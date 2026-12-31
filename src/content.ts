@@ -173,7 +173,15 @@ const everyone: Person[] = [
       'To me, Subha is like an institution on this project. The team benefits not just from how reliably he delivers, but from how much sharper he makes the people working around him.',
     ],
   },
-  { name: 'Sravani', relation: 'AEM lead, worked together for 2.5 years', linkedin: '', photo: '/people/avatar-glasses.svg', quote: [] },
+  {
+    name: 'Sravani',
+    relation: 'AEM lead, worked together for 2.5 years',
+    linkedin: '',
+    photo: '/people/avatar-glasses.svg',
+    quote: [
+      'I was Subhakanta’s team lead. He took ownership early, asked good questions and delivered what he committed to. I could hand him work and trust it would be done well. It’s been great to see him go on to lead a team himself.',
+    ],
+  },
 ]
 
 export const people = everyone.filter(({ quote }) => quote.length > 0 || import.meta.env.DEV)
