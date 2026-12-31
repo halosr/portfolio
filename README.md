@@ -27,7 +27,7 @@ The contact form needs `VITE_APP_EMAILJS_SERVICE_ID`, `VITE_APP_EMAILJS_TEMPLATE
 - `src/scene/formations.ts`: the shapes the blocks make.
 - `src/scene/engine.ts`: rendering, movement and scroll tracking. An element with `data-stage="globe"`
   reserves the space where that formation is drawn.
-- `src/scene/quotes.ts`: builds the testimonial cards out of blocks as they cross the screen.
+- `src/scene/quotes.ts`: flies the blocks from one testimonial card to the next. `flow.ts` holds the timing.
 - `src/scene/bus.ts`: how buttons and scrolling tell the scene what to show.
 - `scripts/prerender.mjs`: writes the rendered page into `dist/index.html`.
 

@@ -712,8 +712,10 @@
       }
 
       .quotes {
+        /* One height for every card, so blocks keep their place from one to the next. */
         display: flex;
-        align-items: center;
+        align-self: center;
+        align-items: stretch;
         margin: 0;
         will-change: transform;
       }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, type FocusEvent } from 'react'
 import { people, type Person } from '../content'
-import { assembly, cardOpacity } from '../scene/quotes'
+import { cardOpacity, flow, smooth, START } from '../scene/flow'
 
 /** Wording a person has not approved yet, from .env.development.local. Never part of a build. */
 const draftFor = ({ name, quote }: Person): string | undefined =>
@@ -22,21 +22,24 @@ function Missing({ person }: { person: Person }) {
 }
 
 /** Screens of scrolling per card, and the share of it spent moving. The rest is for reading. */
-const SCREENS = 1.25
-const MOVING = 0.62
+const SCREENS = 1.4
+const MOVING = 0.6
+/** Extra screens the last card stays centred before the page moves on. */
+const HOLD = 0.8
 
 /** Which card is centred after `u` cards' worth of scrolling. Starts with the first one on its way in. */
 function centred(u: number, count: number) {
   const card = Math.min(Math.floor(u), count - 1)
-  const f = Math.min((u - card) / MOVING, 1)
-  const from = card === 0 ? -0.62 : card - 1
-  return from + (card - from) * f * f * (3 - 2 * f)
+  const from = card === 0 ? START : card - 1
+  return from + (card - from) * smooth((u - card) / MOVING)
 }
 
 export function People() {
   const section = useRef<HTMLElement>(null)
   const panel = useRef<HTMLDivElement>(null)
   const track = useRef<HTMLUListElement>(null)
+  /** Height of the pinned panel. */
+  const screen = useRef(1)
 
   // Pin the section and turn scrolling down into cards moving right to left. Without room
   // for a whole card, or with reduced motion, the cards stay in a plain list.
@@ -45,19 +48,18 @@ export function People() {
     const row = track.current!
     const cards = [...row.children] as HTMLElement[]
     const still = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let pinned = false
-    let spacing = 0
 
     const move = () => {
-      if (!pinned) return
+      if (!flow.pinned) return
       const view = document.documentElement.clientWidth
-      const width = cards[0].offsetWidth
-      const scrolled = Math.max(0, -root.getBoundingClientRect().top)
-      const length = root.offsetHeight - panel.current!.offsetHeight
-      const at = centred((scrolled / length) * cards.length, cards.length)
-      row.style.transform = `translate3d(${view / 2 - width / 2 - at * spacing}px, 0, 0)`
+      const box = root.getBoundingClientRect()
+      const at = centred(Math.max(0, -box.top) / (SCREENS * screen.current), cards.length)
+      flow.at = at
+      row.style.transform = `translate3d(${view / 2 - cards[0].offsetWidth / 2 - at * flow.spacing}px, 0, 0)`
+      // As the page moves on, the last card turns back into the blocks that spell hello.
+      const leaving = (screen.current - box.bottom) / screen.current
       cards.forEach((card, i) => {
-        card.style.opacity = String(cardOpacity(assembly(view / 2 + (i - at) * spacing, view, spacing)))
+        card.style.opacity = String(cardOpacity(i, at) * (1 - smooth((leaving - 0.28) / 0.17)))
       })
     }
 
@@ -65,15 +67,14 @@ export function People() {
       root.classList.remove('pinned')
       const tallest = Math.max(...cards.map((card) => card.offsetHeight))
       const heading = root.querySelector('h2')!.offsetHeight
-      pinned = !still.matches && tallest + heading + 130 <= window.innerHeight
-      root.classList.toggle('pinned', pinned)
-      if (pinned) {
-        // Far enough apart that the next card waits just off screen.
-        const width = cards[0].offsetWidth
-        spacing = document.documentElement.clientWidth / 2 + width / 2 + 24
-        row.style.columnGap = `${spacing - width}px`
-        row.dataset.spacing = String(spacing)
-        root.style.height = `calc(${cards.length * SCREENS * 100}vh + 100svh)`
+      flow.pinned = !still.matches && tallest + heading + 130 <= window.innerHeight
+      root.classList.toggle('pinned', flow.pinned)
+      if (flow.pinned) {
+        screen.current = panel.current!.offsetHeight
+        const gap = Math.max(32, document.documentElement.clientWidth * 0.08)
+        flow.spacing = cards[0].offsetWidth + gap
+        row.style.columnGap = `${gap}px`
+        root.style.height = `${(cards.length * SCREENS + HOLD + 1) * screen.current}px`
       } else {
         root.style.height = row.style.transform = ''
         cards.forEach((card) => (card.style.opacity = ''))
@@ -106,9 +107,8 @@ export function People() {
     const r = e.currentTarget.getBoundingClientRect()
     const centredNow = Math.abs(r.left + r.width / 2 - window.innerWidth / 2) < r.width / 2
     if (!root.classList.contains('pinned') || centredNow) return
-    const length = root.offsetHeight - panel.current!.offsetHeight
     const top = root.getBoundingClientRect().top + window.scrollY
-    window.scrollTo({ top: top + (length * (index + 0.8)) / people.length })
+    window.scrollTo({ top: top + (index + 0.8) * SCREENS * screen.current })
   }
 
   return (
