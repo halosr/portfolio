@@ -633,40 +633,41 @@
 
     li {
       display: grid;
-      width: min(1040px, 100%);
+      width: min(832px, 100%);
       margin-inline: auto;
     }
 
     figure {
       display: grid;
-      grid-template: 'photo quote' 1fr 'photo who' auto / minmax(0, 0.62fr) minmax(0, 1fr);
-      gap: 24px clamp(24px, 3.4vw, 52px);
+      grid-template: 'photo who' auto 'photo quote' auto 'link quote' 1fr / 176px minmax(0, 1fr);
+      gap: 14px 40px;
       margin: 0;
-      padding: clamp(20px, 2.6vw, 40px);
+      padding: clamp(20px, 2.4vw, 34px);
       background: var(--white);
     }
 
     .photo {
       grid-area: photo;
-      align-self: center;
+      align-self: start;
       display: grid;
       place-items: center;
       width: 100%;
       height: auto;
       aspect-ratio: 1;
       background: var(--pink);
+      box-shadow: 8px 8px 0 var(--tangerine);
       object-fit: cover;
-      font: 750 5rem var(--display);
+      font: 750 4rem var(--display);
     }
 
     blockquote {
       grid-area: quote;
-      align-self: center;
+      align-self: start;
       display: grid;
-      gap: 12px;
+      gap: 10px;
       margin: 0;
-      font-size: clamp(1rem, 1.2vw, 1.15rem);
-      line-height: 1.5;
+      font-size: 1rem;
+      line-height: 1.48;
       text-wrap: pretty;
     }
 
@@ -675,11 +676,14 @@
     }
 
     .who {
-      font: 750 1.5rem/1.2 var(--display);
+      font: 750 2.3rem/1.05 var(--display);
+      letter-spacing: -0.025em;
     }
 
     .linkedin {
-      display: inline-block;
+      grid-area: link;
+      justify-self: start;
+      margin-top: 6px;
       padding-block: 10px;
       font: 600 1rem var(--display);
     }
@@ -716,7 +720,7 @@
 
       li {
         flex: none;
-        width: min(1040px, 100vw - 2 * var(--gutter));
+        width: min(832px, 100vw - 2 * var(--gutter));
         margin: 0;
       }
     }
@@ -848,12 +852,20 @@
       }
 
       figure {
-        grid-template: 'photo who' auto 'quote quote' 1fr / 84px minmax(0, 1fr);
-        gap: 16px;
+        grid-template: 'photo who' auto 'quote quote' auto 'link link' auto / 76px minmax(0, 1fr);
+        gap: 16px 22px;
       }
 
       figcaption {
         align-self: center;
+      }
+
+      .photo {
+        box-shadow: 5px 5px 0 var(--tangerine);
+      }
+
+      .who {
+        font-size: 1.6rem;
       }
 
       blockquote {

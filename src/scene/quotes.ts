@@ -50,6 +50,9 @@ function mosaic(card: HTMLElement, count: number): Mosaic {
   }
   if (photo && ready) {
     const r = photo.getBoundingClientRect()
+    const edge = r.width * 0.045
+    ctx.fillStyle = '#ff5a2a'
+    ctx.fillRect(r.left + edge, r.top + edge, r.width, r.height)
     ctx.imageSmoothingQuality = 'high'
     ctx.drawImage(photo, r.left, r.top, r.width, r.height)
   }

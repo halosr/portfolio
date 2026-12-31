@@ -118,21 +118,21 @@ export function People() {
                     {person.name[0]}
                   </span>
                 )}
+                <figcaption>
+                  <p className="who">{person.name}</p>
+                  {person.relation && <p className="meta">{person.relation}</p>}
+                </figcaption>
                 <blockquote>
                   {person.quote.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                   <Missing person={person} />
                 </blockquote>
-                <figcaption>
-                  <p className="who">{person.name}</p>
-                  {person.relation && <p className="meta">{person.relation}</p>}
-                  {person.linkedin && (
-                    <a className="linkedin" href={person.linkedin} aria-label={`${person.name} on LinkedIn`}>
-                      LinkedIn
-                    </a>
-                  )}
-                </figcaption>
+                {person.linkedin && (
+                  <a className="linkedin" href={person.linkedin} aria-label={`${person.name} on LinkedIn`}>
+                    LinkedIn
+                  </a>
+                )}
               </figure>
             </li>
           ))}
