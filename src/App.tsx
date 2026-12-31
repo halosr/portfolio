@@ -4,6 +4,7 @@ import { Experience } from './sections/Experience'
 import { Hero } from './sections/Hero'
 import { Impact } from './sections/Impact'
 import { Nav } from './sections/Nav'
+import { People } from './sections/People'
 import { Skills } from './sections/Skills'
 import { Work } from './sections/Work'
 
@@ -34,6 +35,7 @@ export default function App() {
         <Experience />
         <Work />
         <Skills />
+        <People />
         <Contact />
       </main>
     </>

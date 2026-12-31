@@ -1,6 +1,7 @@
 import { Euler, Quaternion, Vector3 } from 'three'
 import type { LayoutName } from './bus'
 import { LAND } from './land'
+import { FACE, portraitCells } from './portraits'
 
 export type Block = {
   p: [number, number, number]
@@ -9,9 +10,9 @@ export type Block = {
   q?: Quaternion
 }
 
-export type FormationName = 'wall' | 'globe' | 'steps' | 'cards' | 'towers' | 'hello'
+export type FormationName = 'wall' | 'globe' | 'steps' | 'cards' | 'towers' | 'portrait' | 'hello'
 
-export type SceneState = { layout: LayoutName; role: number; skill: number }
+export type SceneState = { layout: LayoutName; role: number; skill: number; person: number }
 
 export const COLORS = {
   ink: '#17130f',
@@ -30,6 +31,7 @@ export const POSE: Record<FormationName, [number, number]> = {
   steps: [0.5, -0.65],
   cards: [0.12, -0.26],
   towers: [0.42, -0.6],
+  portrait: [0.1, -0.32],
   hello: [0.12, -0.28],
 }
 
@@ -242,6 +244,29 @@ function towers(skill: number): Block[] {
   return out
 }
 
+/* ---------- Portrait: a speech bubble holding a face or an initial ---------- */
+
+function portrait(person: number): Block[] {
+  const { cells, edge } = portraitCells(person)
+  const at = (x: number, y: number, c: string, z: number): Block => ({
+    p: [x - (FACE - 1) / 2, (FACE - 1) / 2 + 4 - y, (1 + z) / 2],
+    s: [0.92, 0.92, 1 + z],
+    c,
+  })
+  const out: Block[] = []
+  cells.forEach(({ c, z }, i) => {
+    const x = i % FACE
+    const y = Math.floor(i / FACE)
+    // Rounded corners.
+    const cx = Math.min(x, FACE - 1 - x)
+    const cy = Math.min(y, FACE - 1 - y)
+    if (cx + cy >= 3) out.push(at(x, y, c, z))
+  })
+  // The tail of the bubble points at the quote on the left.
+  for (let j = 0; j < 7; j++) for (let i = 0; i < 7 - j; i++) out.push(at(5 + i, FACE + j, edge, 0.4))
+  return out
+}
+
 /* ---------- Greeting ---------- */
 
 function hello(): Block[] {
@@ -278,6 +303,8 @@ export function build(name: FormationName, state: SceneState): Block[] {
       return cards()
     case 'towers':
       return towers(state.skill)
+    case 'portrait':
+      return portrait(state.person)
     case 'hello':
       return hello()
   }

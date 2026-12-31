@@ -1,22 +1,13 @@
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
 import { recognition, roles } from '../content'
 import { setBus } from '../scene/bus'
+import { useActiveItem } from './useActiveItem'
 
 export function Experience() {
   const list = useRef<HTMLOListElement>(null)
 
-  // Light up the step for whichever role is crossing the middle of the screen.
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const { isIntersecting, target } of entries)
-          if (isIntersecting) setBus({ role: Number((target as HTMLElement).dataset.role) })
-      },
-      { rootMargin: '-45% 0px -45% 0px' },
-    )
-    for (const item of list.current!.children) observer.observe(item)
-    return () => observer.disconnect()
-  }, [])
+  // Light up the step for whichever role is being read.
+  useActiveItem(list, (role) => setBus({ role }))
 
   return (
     <section id="experience" className="field split experience">
@@ -27,7 +18,7 @@ export function Experience() {
             .map((role, index) => ({ ...role, index }))
             .reverse()
             .map(({ title, dates, place, points, index }) => (
-              <li key={title} data-role={index}>
+              <li key={title} data-index={index}>
                 <h3>{title}</h3>
                 <p className="meta">
                   {dates}, {place}

@@ -618,6 +618,75 @@
     }
   }
 
+  .people {
+    --field: var(--blue);
+
+    h2 {
+      color: var(--white);
+    }
+
+    .quotes {
+      display: grid;
+      gap: 14vh;
+      margin-top: 8vh;
+      padding-bottom: 8vh;
+      perspective: 1400px;
+    }
+
+    figure {
+      display: grid;
+      gap: 26px;
+      margin: 0;
+      padding: clamp(24px, 2.6vw, 40px);
+      border-radius: 24px 24px 24px 4px;
+      background: var(--white);
+      transform-origin: 0 100%;
+    }
+
+    blockquote {
+      display: grid;
+      gap: 14px;
+      margin: 0;
+      font-size: clamp(1.08rem, 1.25vw, 1.25rem);
+      line-height: 1.5;
+      text-wrap: pretty;
+    }
+
+    figcaption {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 0 18px;
+      align-items: center;
+    }
+
+    .photo {
+      display: grid;
+      place-items: center;
+      width: 72px;
+      height: 72px;
+      border-radius: 14px;
+      background: var(--pink);
+      object-fit: cover;
+      font: 750 2rem var(--display);
+    }
+
+    .who {
+      font: 750 1.4rem/1.2 var(--display);
+    }
+
+    .linkedin {
+      display: inline-block;
+      padding-block: 10px;
+      font: 600 1rem var(--display);
+    }
+
+    .todo {
+      padding: 12px 16px;
+      border: 2px dashed var(--ink);
+      border-radius: 12px;
+    }
+  }
+
   .contact {
     --field: var(--ink);
     display: grid;
@@ -734,6 +803,12 @@
       margin-top: 40px;
     }
 
+    .people .quotes {
+      gap: 28px;
+      margin-top: 32px;
+      padding-bottom: 0;
+    }
+
     .projects,
     .contact {
       grid-template-columns: minmax(0, 1fr);
@@ -767,6 +842,12 @@
         animation-range: entry 0% entry 90%;
       }
 
+      .people figure {
+        animation: speak linear backwards;
+        animation-timeline: view();
+        animation-range: entry 0% entry 55%;
+      }
+
       .project article {
         animation: unfold linear backwards;
         animation-timeline: view();
@@ -793,6 +874,12 @@
     from {
       opacity: 0.2;
       translate: 0 48px;
+    }
+  }
+
+  @keyframes speak {
+    from {
+      transform: rotateY(-32deg) rotateX(14deg) scale(0.8);
     }
   }
 

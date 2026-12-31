@@ -18,6 +18,7 @@ export const nav = [
   { label: 'Experience', href: '#experience' },
   { label: 'Work', href: '#work' },
   { label: 'Skills', href: '#skills' },
+  { label: 'People', href: '#people' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -130,3 +131,38 @@ export const skills = [
     items: ['AWS Amplify', 'AWS CloudFront', 'Adobe Experience Manager', 'Node.js', 'Express', 'REST APIs', 'CI/CD', 'Git', 'Jira and Confluence', 'Kiro AI IDE', 'Atlassian MCP', 'Figma MCP', 'Google Analytics', 'Agile and Scrum'],
   },
 ]
+
+export type Person = { name: string; relation: string; linkedin: string; photo: string; quote: string[] }
+
+/**
+ * Leave anything unknown as an empty string. Photos go in public/people, for example
+ * '/people/pratiksha.jpg'; square crops of the face work best.
+ * Quotes are the person's own words. Someone without a quote shows only on the dev server.
+ */
+const everyone: Person[] = [
+  {
+    name: 'Pratiksha',
+    relation: 'Worked with me for about 3.5 years',
+    linkedin: '',
+    photo: '',
+    quote: [
+      'I had the opportunity to work with Subhakanta for about 3.5 years. Although he joined as a junior member, he consistently showed strong curiosity, eagerness to learn, and quickly built solid knowledge in his work. He is highly accountable and takes full ownership of his responsibilities, often becoming the go-to person in the team for support and guidance.',
+      'Subhakanta also demonstrates good leadership qualities by proactively helping teammates and ensuring smooth collaboration. His clear communication and positive attitude make him a dependable and valuable team member.',
+    ],
+  },
+  {
+    name: 'Ayushi',
+    relation: '',
+    linkedin: '',
+    photo: '',
+    quote: [
+      'Working with you is one of my positive experience. You bring great clarity to discussions and handle responsibilities with maturity and ownership. I really appreciate how dependable you are — whenever a task is assigned to you, there’s full confidence that it will be completed properly and on time.',
+      'Professionally, one of your strongest qualities is your problem-solving approach. You stay calm under pressure, think logically, and focus on solutions instead of issues. You’re also a supportive teammate who is always willing to help and share knowledge, which makes collaboration easy and comfortable.',
+      'Keep growing — you’re doing really well! 🌟',
+    ],
+  },
+  { name: 'Baba', relation: '', linkedin: '', photo: '', quote: [] },
+  { name: 'Sravani', relation: 'Former team lead', linkedin: '', photo: '', quote: [] },
+]
+
+export const people = everyone.filter(({ quote }) => quote.length > 0 || import.meta.env.DEV)

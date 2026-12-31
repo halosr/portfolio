@@ -40,7 +40,7 @@ function measure(name: FormationName): Fit {
   const q = new Quaternion().setFromEuler(new Euler(pitch, yaw, 0))
   const v = new Vector3()
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity
-  for (const { p } of build(name, { layout: 'dashboard', role: 0, skill: -1 })) {
+  for (const { p } of build(name, { layout: 'dashboard', role: 0, skill: -1, person: 0 })) {
     v.set(...p).applyQuaternion(q)
     x0 = Math.min(x0, v.x)
     x1 = Math.max(x1, v.x)
@@ -248,7 +248,7 @@ export function start(canvas: HTMLCanvasElement): () => void {
     ocean.scale.setScalar(size)
     ocean.visible = size > 0.02
 
-    const flat = current === 'wall' || current === 'cards' || current === 'hello'
+    const flat = current !== 'globe' && current !== 'steps' && current !== 'towers'
     const hover = flat && pointer.active && !calm
     if (hover) {
       // Pointer ray against the formation's front plane, in block units.

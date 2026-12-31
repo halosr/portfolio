@@ -21,6 +21,8 @@ The contact form needs `VITE_APP_EMAILJS_SERVICE_ID`, `VITE_APP_EMAILJS_TEMPLATE
 ## Where things are
 
 - `src/content.ts`: most of the copy, plus links, roles, projects and skills. Start here for updates.
+- `public/people/`: photos for the People section. Add names, links and quotes in `src/content.ts`. Someone
+  without a quote shows only on the dev server, along with a note of what is missing.
 - `src/sections/`: one component per section.
 - `src/scene/formations.ts`: the shapes the blocks make.
 - `src/scene/engine.ts`: rendering, movement and scroll tracking. An element with `data-stage="globe"`
