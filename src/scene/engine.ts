@@ -22,6 +22,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { bus } from './bus'
 import { build, GLOBE_RADIUS, POSE, type Block, type FormationName } from './formations'
+import { activeCard, viewCard, writeCard } from './quotes'
 
 const COUNT = 1200
 const FOV = 28
@@ -36,11 +37,12 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 
 /** Size and centre of a formation as seen by the camera, so it can be fitted to its stage. */
 function measure(name: FormationName): Fit {
+  if (name === 'quotes') return { w: 1, h: 1, cx: 0, cy: 0 }
   const [pitch, yaw] = POSE[name]
   const q = new Quaternion().setFromEuler(new Euler(pitch, yaw, 0))
   const v = new Vector3()
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity
-  for (const { p } of build(name, { layout: 'dashboard', role: 0, skill: -1, person: 0 })) {
+  for (const { p } of build(name, { layout: 'dashboard', role: 0, skill: -1 })) {
     v.set(...p).applyQuaternion(q)
     x0 = Math.min(x0, v.x)
     x1 = Math.max(x1, v.x)
@@ -175,9 +177,19 @@ export function start(canvas: HTMLCanvasElement): () => void {
   resize()
 
   /** Where a stage sits in world units and how large its formation should be. */
-  function place({ el, name }: Stage) {
-    const r = el.getBoundingClientRect()
+  function place({ el, name, section }: Stage) {
     const unit = WORLD_HEIGHT / height
+    if (name === 'quotes') {
+      // The blocks line up exactly with the card they are about to become.
+      const card = viewCard(el, activeCard(el), COUNT)
+      return {
+        x: (card.left + card.width / 2 - width / 2) * unit,
+        y: (height / 2 - card.top - card.height / 2) * unit,
+        scale: card.cell * unit,
+        visible: section.classList.contains('pinned') && card.progress < 1,
+      }
+    }
+    const r = el.getBoundingClientRect()
     const fit = fits.get(name)!
     const scale = Math.min((r.width * unit) / fit.w, (r.height * unit) / fit.h) * 0.94
     return {
@@ -195,6 +207,7 @@ export function start(canvas: HTMLCanvasElement): () => void {
   const local = new Vector3()
   const inverse = new Matrix4()
   const pose = { pitch: POSE[current][0], yaw: POSE[current][1], tiltX: 0, tiltY: 0, spin: 0 }
+  let card = -1
   let last = performance.now()
   let clock = 0
 
@@ -219,7 +232,9 @@ export function start(canvas: HTMLCanvasElement): () => void {
     const a = place(stages[index])
     const b = place(stages[next])
     // Phones keep each formation on its own stage; wide screens let it travel between them.
-    const mix = small.matches || calm ? (t > 0.5 ? 1 : 0) : ease(t)
+    // Blocks stay behind the last testimonial until they are due to leave it.
+    const leaving = stages[index].name === 'quotes' ? clamp(t * 2 - 1, 0, 1) : t
+    const mix = small.matches || calm ? (t > 0.5 ? 1 : 0) : ease(leaving)
     // Move sideways late, so blocks stay clear of the text being scrolled away.
     const side = small.matches || calm ? mix : ease(clamp(t * 2 - 1, 0, 1))
     group.position.set(a.x + (b.x - a.x) * side, a.y + (b.y - a.y) * mix, 0)
@@ -229,26 +244,42 @@ export function start(canvas: HTMLCanvasElement): () => void {
     if (name !== current || version !== bus.version) {
       current = name
       version = bus.version
-      retarget(current)
+      if (current !== 'quotes') retarget(current)
+      card = -1
+    }
+
+    let loosened = 0
+    if (current === 'quotes') {
+      const track = stages[active].el
+      const nextCard = activeCard(track)
+      const { progress } = viewCard(track, nextCard, COUNT)
+      writeCard(track, nextCard, progress, goal, COUNT, STRIDE)
+      // The last card now stands on its own, so its blocks start over on the next one.
+      if (card >= 0 && card !== nextCard) now.set(goal)
+      card = nextCard
+      speed.fill(0)
+      loosened = 1 - clamp(progress / 0.8, 0, 1)
     }
 
     const visible = (mix < 1 && a.visible) || (mix > 0 && b.visible)
     const follow = calm ? 1 : 1 - Math.exp(-dt * 4)
-    const [pitch, yaw] = POSE[current]
+    const pitch = POSE[current][0] + loosened * 0.25
+    const yaw = POSE[current][1] - loosened * 0.7
     pose.pitch += (pitch - pose.pitch) * follow
     pose.yaw += (yaw - pose.yaw) * follow
     pose.tiltX += ((calm ? 0 : -pointer.y * 0.09) - pose.tiltX) * follow
     pose.tiltY += ((calm ? 0 : pointer.x * 0.14) - pose.tiltY) * follow
     if (current === 'globe') pose.spin = calm ? -1.3 : pose.spin + dt * 0.22
     else pose.spin += (Math.round(pose.spin / (Math.PI * 2)) * Math.PI * 2 - pose.spin) * follow
-    group.rotation.set(pose.pitch + pose.tiltX, pose.yaw + pose.tiltY + pose.spin, 0)
+    if (current === 'quotes' && mix === 1) group.rotation.set(pitch, yaw + pose.spin, 0)
+    else group.rotation.set(pose.pitch + pose.tiltX, pose.yaw + pose.tiltY + pose.spin, 0)
     group.updateMatrixWorld()
 
     const size = ocean.scale.x + ((current === 'globe' ? 1 : 0.001) - ocean.scale.x) * follow
     ocean.scale.setScalar(size)
     ocean.visible = size > 0.02
 
-    const flat = current !== 'globe' && current !== 'steps' && current !== 'towers'
+    const flat = current !== 'globe' && current !== 'steps' && current !== 'towers' && current !== 'quotes'
     const hover = flat && pointer.active && !calm
     if (hover) {
       // Pointer ray against the formation's front plane, in block units.
@@ -260,7 +291,8 @@ export function start(canvas: HTMLCanvasElement): () => void {
     }
 
     if (visible) {
-      const fade = calm ? 1 : 1 - Math.exp(-dt * 7)
+      const quotes = current === 'quotes'
+      const fade = calm ? 1 : 1 - Math.exp(-dt * (quotes ? 16 : 7))
       for (let i = 0; i < COUNT; i++) {
         const o = i * STRIDE
         let lift = 0
@@ -278,6 +310,11 @@ export function start(canvas: HTMLCanvasElement): () => void {
             continue
           }
           // A damped spring per axis; a different pace per block makes the swarm.
+          // Cards are driven by the scroll position, so they follow it closely instead.
+          if (quotes) {
+            now[o + k] += (target - now[o + k]) * fade
+            continue
+          }
           const p = pace[i]
           const s = i * 3 + k
           speed[s] += ((target - now[o + k]) * 62 * p - speed[s] * 12.5 * p) * dt

@@ -5,7 +5,6 @@ export const bus = {
   layout: 'dashboard' as LayoutName,
   role: 2,
   skill: -1,
-  person: 0,
   /** Bumped on every change so the scene knows to rebuild its targets. */
   version: 0,
 }
