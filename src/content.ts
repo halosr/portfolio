@@ -141,9 +141,9 @@ export type Person = { name: string; relation: string; linkedin: string; photo: 
  */
 const everyone: Person[] = [
   {
-    name: 'Pratiksha',
+    name: 'Pratiksha Pate',
     relation: 'Worked with me for about 3.5 years',
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/in/pratikshapate/',
     photo: '/people/pratiksha.jpg',
     quote: [
       'I had the opportunity to work with Subhakanta for about 3.5 years. Although he joined as a junior member, he consistently showed strong curiosity, eagerness to learn, and quickly built solid knowledge in his work. He is highly accountable and takes full ownership of his responsibilities, often becoming the go-to person in the team for support and guidance.',
@@ -153,7 +153,7 @@ const everyone: Person[] = [
   {
     name: 'Ayushi Rana',
     relation: '',
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/in/ayushi-rana-3043651ab/',
     photo: '/people/ayushi.jpg',
     quote: [
       'Working with you is one of my positive experience. You bring great clarity to discussions and handle responsibilities with maturity and ownership. I really appreciate how dependable you are — whenever a task is assigned to you, there’s full confidence that it will be completed properly and on time.',
@@ -163,9 +163,9 @@ const everyone: Person[] = [
   },
   {
     // Shortened from a longer note, using Baba's own sentences.
-    name: 'Baba',
+    name: 'Mohammad Baba',
     relation: 'AEM developer on the same project',
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/in/mohammad-baba-79b9bb430/',
     photo: '/people/avatar-headphones.svg',
     quote: [
       'Subha played a big part in helping me understand the project early on. Before telling you the answer, he would ask questions and make you think through it yourself. It trained me to pause and analyze a problem properly before reaching out to someone.',
