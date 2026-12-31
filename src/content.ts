@@ -161,7 +161,18 @@ const everyone: Person[] = [
       'Keep growing — you’re doing really well! 🌟',
     ],
   },
-  { name: 'Baba', relation: '', linkedin: '', photo: '', quote: [] },
+  {
+    // Shortened from a longer note, using Baba's own sentences.
+    name: 'Baba',
+    relation: 'AEM developer on the same project',
+    linkedin: '',
+    photo: '',
+    quote: [
+      'Subha played a big part in helping me understand the project early on. Before telling you the answer, he would ask questions and make you think through it yourself. It trained me to pause and analyze a problem properly before reaching out to someone.',
+      'The first time a production deployment I was handling failed, late in the evening, Subha stepped right in and stayed with it until we resolved the issue.',
+      'To me, Subha is like an institution on this project. The team benefits not just from how reliably he delivers, but from how much sharper he makes the people working around him.',
+    ],
+  },
   { name: 'Sravani', relation: 'Former team lead', linkedin: '', photo: '', quote: [] },
 ]
 
