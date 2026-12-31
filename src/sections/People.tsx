@@ -2,15 +2,23 @@ import { useEffect, useRef, type FocusEvent } from 'react'
 import { people, type Person } from '../content'
 import { assembly, cardOpacity } from '../scene/quotes'
 
+/** Wording a person has not approved yet, from .env.development.local. Never part of a build. */
+const draftFor = ({ name, quote }: Person): string | undefined =>
+  import.meta.env.DEV && !quote.length ? import.meta.env[`VITE_DRAFT_${name.toUpperCase()}`] : undefined
+
 /** Shown on the dev server only, so gaps are easy to spot and never reach visitors. */
 function Missing({ person }: { person: Person }) {
   const gaps = [
-    !person.quote.length && 'quote (hidden on the live site until added)',
+    !person.quote.length && 'approved quote (hidden on the live site until added)',
     (!person.photo || person.photo.includes('/avatar-')) && 'photo',
     !person.linkedin && 'LinkedIn link',
   ].filter(Boolean)
   if (!import.meta.env.DEV || !gaps.length) return null
-  return <p className="todo">Still to add: {gaps.join(', ')}</p>
+  return (
+    <p className="todo">
+      {draftFor(person) && 'This is a draft, not their words yet. '}Still to add: {gaps.join(', ')}
+    </p>
+  )
 }
 
 /** Screens of scrolling per card, and the share of it spent moving. The rest is for reading. */
@@ -126,6 +134,7 @@ export function People() {
                   {person.quote.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
+                  {draftFor(person) && <p>{draftFor(person)}</p>}
                   <Missing person={person} />
                 </blockquote>
                 {person.linkedin && (
