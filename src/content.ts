@@ -142,7 +142,7 @@ export type Person = { name: string; relation: string; linkedin: string; photo: 
 const everyone: Person[] = [
   {
     name: 'Pratiksha Pate',
-    relation: 'Worked with me for about 3.5 years',
+    relation: 'Frontend lead, worked together for 3.5 years',
     linkedin: 'https://www.linkedin.com/in/pratikshapate/',
     photo: '/people/pratiksha.jpg',
     quote: [
@@ -152,7 +152,7 @@ const everyone: Person[] = [
   },
   {
     name: 'Ayushi Rana',
-    relation: '',
+    relation: 'Frontend developer, worked together for 1 year',
     linkedin: 'https://www.linkedin.com/in/ayushi-rana-3043651ab/',
     photo: '/people/ayushi.jpg',
     quote: [
@@ -164,7 +164,7 @@ const everyone: Person[] = [
   {
     // Shortened from a longer note, using Baba's own sentences.
     name: 'Mohammad Baba',
-    relation: 'AEM developer on the same project',
+    relation: 'AEM developer on the same project, worked together for 3 years',
     linkedin: 'https://www.linkedin.com/in/mohammad-baba-79b9bb430/',
     photo: '/people/baba.jpg',
     quote: [
@@ -173,7 +173,7 @@ const everyone: Person[] = [
       'To me, Subha is like an institution on this project. The team benefits not just from how reliably he delivers, but from how much sharper he makes the people working around him.',
     ],
   },
-  { name: 'Sravani', relation: 'Former team lead', linkedin: '', photo: '/people/avatar-glasses.svg', quote: [] },
+  { name: 'Sravani', relation: 'AEM lead, worked together for 2.5 years', linkedin: '', photo: '/people/avatar-glasses.svg', quote: [] },
 ]
 
 export const people = everyone.filter(({ quote }) => quote.length > 0 || import.meta.env.DEV)

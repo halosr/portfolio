@@ -855,6 +855,7 @@
 
       figure {
         grid-template: 'photo who' auto 'quote quote' auto 'link link' auto / 76px minmax(0, 1fr);
+        align-content: start;
         gap: 16px 22px;
       }
 
